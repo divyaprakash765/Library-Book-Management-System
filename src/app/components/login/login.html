@@ -1,0 +1,37 @@
+<div class="border-2 bg-zinc-100 rounded-md shadow ml-100 mt-10 w-[400px] h-[400px]">
+
+  <form class="px-20" #userForm="ngForm" (ngSubmit)="loginHandler(userForm)">
+
+    <input
+      ngModel
+      name="email"
+      #email="ngModel"
+      required
+      email
+      class="bg-white border-2 px-1 py-1 w-full mt-20 rounded-md opacity-[50%]"
+      type="email"
+      placeholder="email"
+    />
+    <div *ngIf="email.invalid && email.touched" class="text-red-500 text-sm">
+      <p *ngIf="email.errors?.['required']">Email is required</p>
+      <p *ngIf="email.errors?.['email']">Enter valid email</p>
+    </div>
+    <input
+      ngModel
+      name="password"
+      #password="ngModel"
+      required
+      minlength="6"
+      class="bg-white w-full mt-3 border-2 px-1 py-1 rounded-md opacity-[50%]"
+      type="password"
+      placeholder="password"
+      autocomplete="new-password"
+    />
+
+    <div *ngIf="password.invalid && password.touched" class="text-red-500 text-sm">
+      <p *ngIf="password.errors?.['required']">Password is required</p>
+      <p *ngIf="password.errors?.['minlength']">Minimum 6 characters required</p>
+    </div>
+    <button class="bg-blue-500 px-2 py-1 ml-20 cursor-pointer rounded-md mt-3">Log in</button>
+  </form>
+</div>

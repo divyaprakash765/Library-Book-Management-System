@@ -1,0 +1,19 @@
+<div class="mt-6 w-[70%] mx-auto">
+  <div class="grid grid-cols-4 bg-zinc-200 p-3 font-semibold shadow rounded-t-lg">
+    <div>S.No</div>
+    <div>Name</div>
+    <div>Role</div>
+    <div>Interest</div>
+  </div>
+
+    @for (user of users; track $index) {
+    <div class="grid grid-cols-4 p-3 border-b hover:bg-zinc-100">
+      <div>{{ $index + 1 }}</div>
+      <div>{{ user.name }}</div>
+      <div>{{ user.role }}</div>
+      <div>{{ user.Interest }}</div>
+    </div>
+
+  }
+
+</div>

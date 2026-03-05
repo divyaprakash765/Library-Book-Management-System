@@ -1,0 +1,34 @@
+<nav class="bg-gray-800 p-4 text-white shadow-lg">
+  <div class="container mx-auto flex justify-between items-center">
+    <div class="text-xl font-bold">LibraryApp</div>
+    <div class="space-x-6">
+      <a 
+        *ngIf="isLoggedIn()"
+        routerLink="books"
+         class="hover:text-gray-300 cursor-pointer transition">All Books</a>
+      <a 
+        *ngIf="isLoggedIn()"
+        routerLink="users"
+         class="hover:text-gray-300 cursor-pointer transition">All Users</a>
+      <a 
+        *ngIf="isLoggedIn()"
+        (click) = "handleLogOut()"
+         class="hover:text-gray-300 cursor-pointer transition">Log Out</a>
+      <a 
+        *ngIf="isLoggedIn()"
+         class="hover:text-gray-300 cursor-pointer transition">Books Available :- {{bookService.noOfBooks()}}</a>
+      <a 
+        *ngIf="isLoggedIn()"
+        routerLink="profile"
+         class="hover:text-gray-300 cursor-pointer transition">My Profile</a>
+      <a routerLink = ""
+         class="hover:text-gray-300 cursor-pointer transition">Home</a>
+         
+         <a *ngIf="isLoggedIn()">{{userService.loggedUser()?.name}}</a>
+      <a routerLink = "login"
+      *ngIf="!isLoggedIn()"
+         class="hover:text-gray-300 cursor-pointer transition">Login</a>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>
